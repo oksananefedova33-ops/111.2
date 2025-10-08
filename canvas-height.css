@@ -1,0 +1,315 @@
+/* Кнопка в топбаре */
+#btnCanvasHeight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #1a2533;
+  border: 1px solid #2a3441;
+  color: #e4eef9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#btnCanvasHeight:hover {
+  background: #2a3441;
+  border-color: #3a4551;
+  transform: translateY(-1px);
+}
+
+#btnCanvasHeight::before {
+  content: "📐";
+  font-size: 16px;
+}
+
+/* Модальное окно */
+.canvas-height-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 100000;
+  animation: fadeIn 0.2s ease;
+}
+
+.canvas-height-modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Контент модалки */
+.canvas-height-content {
+  background: #0f1622;
+  border: 1px solid #2ea8ff;
+  border-radius: 16px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(46, 168, 255, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Заголовок */
+.canvas-height-content h2 {
+  margin: 0 0 20px 0;
+  color: #e6f0fa;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.canvas-height-content h2::before {
+  content: "📐";
+  font-size: 28px;
+}
+
+/* Описание */
+.canvas-height-description {
+  color: #9fb2c6;
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* Поле ввода */
+.canvas-height-input-group {
+  margin-bottom: 24px;
+}
+
+.canvas-height-input-group label {
+  display: block;
+  color: #cfe3ff;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.canvas-height-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.canvas-height-input-wrapper input {
+  flex: 1;
+  background: #111925;
+  border: 2px solid #213247;
+  color: #e6f0fa;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.canvas-height-input-wrapper input:focus {
+  outline: none;
+  border-color: #2ea8ff;
+  box-shadow: 0 0 0 3px rgba(46, 168, 255, 0.1);
+}
+
+.canvas-height-unit {
+  color: #9fb2c6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Слайдер */
+.canvas-height-slider {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #213247;
+  outline: none;
+  -webkit-appearance: none;
+  margin-bottom: 12px;
+}
+
+.canvas-height-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2ea8ff;
+  cursor: pointer;
+  border: 3px solid #0f1622;
+  box-shadow: 0 2px 8px rgba(46, 168, 255, 0.4);
+  transition: all 0.2s;
+}
+
+.canvas-height-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(46, 168, 255, 0.6);
+}
+
+.canvas-height-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2ea8ff;
+  cursor: pointer;
+  border: 3px solid #0f1622;
+  box-shadow: 0 2px 8px rgba(46, 168, 255, 0.4);
+}
+
+/* Пресеты */
+.canvas-height-presets {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.canvas-height-presets button {
+  flex: 1;
+  min-width: 100px;
+  padding: 10px 16px;
+  background: #1a2533;
+  border: 1px solid #2a3441;
+  color: #e4eef9;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.canvas-height-presets button:hover {
+  background: #2a3441;
+  border-color: #2ea8ff;
+  transform: translateY(-2px);
+}
+
+.canvas-height-presets button.active {
+  background: #2ea8ff;
+  border-color: #1e98ef;
+  color: #ffffff;
+}
+
+/* Текущее значение */
+.canvas-height-current {
+  background: rgba(46, 168, 255, 0.1);
+  border: 1px solid rgba(46, 168, 255, 0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.canvas-height-current-label {
+  color: #9fb2c6;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.canvas-height-current-value {
+  color: #2ea8ff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Кнопки действий */
+.canvas-height-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.canvas-height-actions button {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.canvas-height-btn-save {
+  background: #2ea8ff;
+  color: #ffffff;
+  border-color: #1e98ef;
+}
+
+.canvas-height-btn-save:hover {
+  background: #1e98ef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46, 168, 255, 0.4);
+}
+
+.canvas-height-btn-cancel {
+  background: #1a2533;
+  color: #e4eef9;
+  border-color: #2a3441;
+}
+
+.canvas-height-btn-cancel:hover {
+  background: #2a3441;
+}
+
+.canvas-height-btn-reset {
+  background: #3a1f1f;
+  color: #ffffff;
+  border-color: #542b2b;
+}
+
+.canvas-height-btn-reset:hover {
+  background: #4a2a2a;
+}
+
+/* Уведомление об успехе */
+.canvas-height-success {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: #ffffff;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+  z-index: 100001;
+  animation: slideDown 0.3s ease;
+  display: none;
+}
+
+.canvas-height-success.show {
+  display: block;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
